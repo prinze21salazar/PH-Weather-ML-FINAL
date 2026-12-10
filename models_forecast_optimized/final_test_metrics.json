@@ -1,0 +1,522 @@
+{
+    "1h": {
+        "algorithm": "HGB_Unbalanced",
+        "horizon": 1,
+        "labels": [
+            "Clear",
+            "Cloudy",
+            "Partly Cloudy",
+            "Rainy"
+        ],
+        "configuration": {
+            "persistence_weight": 0.3,
+            "clear_weight": 2.0,
+            "rainy_weight": 1.5
+        },
+        "feature_count": 164,
+        "original_test": {
+            "accuracy": 0.6660724111367888,
+            "macro_f1": 0.6554726930667629,
+            "clear_recall": 0.6504741629572286,
+            "rainy_recall": 0.6551008575177759
+        },
+        "optimized_test": {
+            "accuracy": 0.7118961153295917,
+            "macro_f1": 0.6853720448861631,
+            "clear_recall": 0.7303077220824463,
+            "rainy_recall": 0.8334401415972413
+        },
+        "persistence_test": {
+            "accuracy": 0.7167381974248928,
+            "macro_f1": 0.6907774137617629,
+            "clear_recall": 0.698471066382814,
+            "rainy_recall": 0.7954774329396685
+        },
+        "classification_report": {
+            "Clear": {
+                "precision": 0.6820605512878446,
+                "recall": 0.7303077220824463,
+                "f1-score": 0.7053600635543718,
+                "support": 10334.0
+            },
+            "Cloudy": {
+                "precision": 0.7512451673574588,
+                "recall": 0.6911368879774417,
+                "f1-score": 0.7199385837547355,
+                "support": 31208.0
+            },
+            "Partly Cloudy": {
+                "precision": 0.5460252428467587,
+                "recall": 0.4990035630170904,
+                "f1-score": 0.5214565189953301,
+                "support": 16559.0
+            },
+            "Rainy": {
+                "precision": 0.7594616389978032,
+                "recall": 0.8334401415972413,
+                "f1-score": 0.7947330132402153,
+                "support": 32769.0
+            },
+            "accuracy": 0.7118961153295917,
+            "macro avg": {
+                "precision": 0.6846981501224664,
+                "recall": 0.688472078668555,
+                "f1-score": 0.6853720448861631,
+                "support": 90870.0
+            },
+            "weighted avg": {
+                "precision": 0.7089435827502877,
+                "recall": 0.7118961153295917,
+                "f1-score": 0.7090837331077466,
+                "support": 90870.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                7547,
+                368,
+                2049,
+                370
+            ],
+            [
+                368,
+                21569,
+                3214,
+                6057
+            ],
+            [
+                2606,
+                3467,
+                8263,
+                2223
+            ],
+            [
+                544,
+                3307,
+                1607,
+                27311
+            ]
+        ],
+        "test_records": 90870,
+        "test_start": "2025-11-16T09:00:00",
+        "test_end": "2026-11-29T23:00:00",
+        "evaluation_type": "test",
+        "reference_source": "Historical Open-Meteo weather labels"
+    },
+    "3h": {
+        "algorithm": "HGB_Optimized",
+        "horizon": 3,
+        "labels": [
+            "Clear",
+            "Cloudy",
+            "Partly Cloudy",
+            "Rainy"
+        ],
+        "configuration": {
+            "persistence_weight": 0.15,
+            "clear_weight": 1.0,
+            "rainy_weight": 1.5
+        },
+        "feature_count": 164,
+        "original_test": {
+            "accuracy": 0.5451194013425773,
+            "macro_f1": 0.529647382135391,
+            "clear_recall": 0.6392221362229102,
+            "rainy_recall": 0.5596935193381971
+        },
+        "optimized_test": {
+            "accuracy": 0.5764828876416859,
+            "macro_f1": 0.5451663573963612,
+            "clear_recall": 0.6139705882352942,
+            "rainy_recall": 0.7150096156781343
+        },
+        "persistence_test": {
+            "accuracy": 0.5479146032794101,
+            "macro_f1": 0.5139964695264604,
+            "clear_recall": 0.49129256965944273,
+            "rainy_recall": 0.6358557953539485
+        },
+        "classification_report": {
+            "Clear": {
+                "precision": 0.4874414317535909,
+                "recall": 0.6139705882352942,
+                "f1-score": 0.543438235923785,
+                "support": 10336.0
+            },
+            "Cloudy": {
+                "precision": 0.6293733179546328,
+                "recall": 0.5245113745594361,
+                "f1-score": 0.5721775602936037,
+                "support": 31210.0
+            },
+            "Partly Cloudy": {
+                "precision": 0.3642832147439636,
+                "recall": 0.37706006640507095,
+                "f1-score": 0.37056153777698675,
+                "support": 16565.0
+            },
+            "Rainy": {
+                "precision": 0.6751116875630494,
+                "recall": 0.7150096156781343,
+                "f1-score": 0.6944880955910695,
+                "support": 32759.0
+            },
+            "accuracy": 0.5764828876416859,
+            "macro avg": {
+                "precision": 0.5390524130038092,
+                "recall": 0.5576379112194838,
+                "f1-score": 0.5451663573963612,
+                "support": 90870.0
+            },
+            "weighted avg": {
+                "precision": 0.5813939817000209,
+                "recall": 0.5764828876416859,
+                "f1-score": 0.5762487802356691,
+                "support": 90870.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                6346,
+                905,
+                2508,
+                577
+            ],
+            [
+                1731,
+                16370,
+                4994,
+                8115
+            ],
+            [
+                3688,
+                4051,
+                6246,
+                2580
+            ],
+            [
+                1254,
+                4684,
+                3398,
+                23423
+            ]
+        ],
+        "test_records": 90870,
+        "test_start": "2025-11-16T09:00:00",
+        "test_end": "2026-11-29T23:00:00",
+        "evaluation_type": "test",
+        "reference_source": "Historical Open-Meteo weather labels"
+    },
+    "6h": {
+        "algorithm": "HGB_Optimized",
+        "horizon": 6,
+        "labels": [
+            "Clear",
+            "Cloudy",
+            "Partly Cloudy",
+            "Rainy"
+        ],
+        "configuration": {
+            "persistence_weight": 0.0,
+            "clear_weight": 1.0,
+            "rainy_weight": 1.0
+        },
+        "feature_count": 164,
+        "original_test": {
+            "accuracy": 0.49941674920215695,
+            "macro_f1": 0.47726171871377354,
+            "clear_recall": 0.578957547625955,
+            "rainy_recall": 0.5550059540166713
+        },
+        "optimized_test": {
+            "accuracy": 0.49941674920215695,
+            "macro_f1": 0.47726171871377354,
+            "clear_recall": 0.578957547625955,
+            "rainy_recall": 0.5550059540166713
+        },
+        "persistence_test": {
+            "accuracy": 0.43946296907670296,
+            "macro_f1": 0.40614463708736503,
+            "clear_recall": 0.36534184314863166,
+            "rainy_recall": 0.5100912949222924
+        },
+        "classification_report": {
+            "Clear": {
+                "precision": 0.3702306598231402,
+                "recall": 0.578957547625955,
+                "f1-score": 0.45164453832226914,
+                "support": 10341.0
+            },
+            "Cloudy": {
+                "precision": 0.5542420793714894,
+                "recall": 0.4837541655985645,
+                "f1-score": 0.5166047872431434,
+                "support": 31208.0
+            },
+            "Partly Cloudy": {
+                "precision": 0.2845124105233801,
+                "recall": 0.3694025347012673,
+                "f1-score": 0.3214473269614536,
+                "support": 16570.0
+            },
+            "Rainy": {
+                "precision": 0.7005704154783011,
+                "recall": 0.5550059540166713,
+                "f1-score": 0.619350222328228,
+                "support": 32751.0
+            },
+            "accuracy": 0.49941674920215695,
+            "macro avg": {
+                "precision": 0.4773888912990777,
+                "recall": 0.49678005048561447,
+                "f1-score": 0.47726171871377354,
+                "support": 90870.0
+            },
+            "weighted avg": {
+                "precision": 0.5368558862766455,
+                "recall": 0.49941674920215695,
+                "f1-score": 0.5106567592197391,
+                "support": 90870.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                5987,
+                1077,
+                2849,
+                428
+            ],
+            [
+                3502,
+                15097,
+                7086,
+                5523
+            ],
+            [
+                4686,
+                3945,
+                6121,
+                1818
+            ],
+            [
+                1996,
+                7120,
+                5458,
+                18177
+            ]
+        ],
+        "test_records": 90870,
+        "test_start": "2025-11-16T09:00:00",
+        "test_end": "2026-11-29T23:00:00",
+        "evaluation_type": "test",
+        "reference_source": "Historical Open-Meteo weather labels"
+    },
+    "12h": {
+        "algorithm": "Random_Forest",
+        "horizon": 12,
+        "labels": [
+            "Clear",
+            "Cloudy",
+            "Partly Cloudy",
+            "Rainy"
+        ],
+        "configuration": {
+            "persistence_weight": 0.0,
+            "clear_weight": 1.0,
+            "rainy_weight": 1.0
+        },
+        "feature_count": 164,
+        "original_test": {
+            "accuracy": 0.46896665566193463,
+            "macro_f1": 0.44895283822681054,
+            "clear_recall": 0.5299459041731066,
+            "rainy_recall": 0.5217006470516421
+        },
+        "optimized_test": {
+            "accuracy": 0.46896665566193463,
+            "macro_f1": 0.44895283822681054,
+            "clear_recall": 0.5299459041731066,
+            "rainy_recall": 0.5217006470516421
+        },
+        "persistence_test": {
+            "accuracy": 0.37018818091779465,
+            "macro_f1": 0.34189015270628764,
+            "clear_recall": 0.29433925811437406,
+            "rainy_recall": 0.4193016725674521
+        },
+        "classification_report": {
+            "Clear": {
+                "precision": 0.3517568607335214,
+                "recall": 0.5299459041731066,
+                "f1-score": 0.4228456913827655,
+                "support": 10352.0
+            },
+            "Cloudy": {
+                "precision": 0.5207932514429481,
+                "recall": 0.4515011547344111,
+                "f1-score": 0.48367809772524223,
+                "support": 31176.0
+            },
+            "Partly Cloudy": {
+                "precision": 0.2649948868436263,
+                "recall": 0.3595126070696103,
+                "f1-score": 0.30510123115513577,
+                "support": 16578.0
+            },
+            "Rainy": {
+                "precision": 0.6636769559308872,
+                "recall": 0.5217006470516421,
+                "f1-score": 0.5841863326440985,
+                "support": 32764.0
+            },
+            "accuracy": 0.46896665566193463,
+            "macro avg": {
+                "precision": 0.4503054887377458,
+                "recall": 0.4656650782571925,
+                "f1-score": 0.44895283822681054,
+                "support": 90870.0
+            },
+            "weighted avg": {
+                "precision": 0.5063875255586221,
+                "recall": 0.46896665566193463,
+                "f1-score": 0.48040823357233003,
+                "support": 90870.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                5486,
+                1227,
+                3045,
+                594
+            ],
+            [
+                3528,
+                14076,
+                7670,
+                5902
+            ],
+            [
+                4409,
+                4043,
+                5960,
+                2166
+            ],
+            [
+                2173,
+                7682,
+                5816,
+                17093
+            ]
+        ],
+        "test_records": 90870,
+        "test_start": "2025-11-16T09:00:00",
+        "test_end": "2026-11-29T23:00:00",
+        "evaluation_type": "test",
+        "reference_source": "Historical Open-Meteo weather labels"
+    },
+    "24h": {
+        "algorithm": "Random_Forest",
+        "horizon": 24,
+        "labels": [
+            "Clear",
+            "Cloudy",
+            "Partly Cloudy",
+            "Rainy"
+        ],
+        "configuration": {
+            "persistence_weight": 0.0,
+            "clear_weight": 1.0,
+            "rainy_weight": 1.0
+        },
+        "feature_count": 164,
+        "original_test": {
+            "accuracy": 0.4602288984263233,
+            "macro_f1": 0.43864331833786446,
+            "clear_recall": 0.48341873731025814,
+            "rainy_recall": 0.5162636291648901
+        },
+        "optimized_test": {
+            "accuracy": 0.4602288984263233,
+            "macro_f1": 0.43864331833786446,
+            "clear_recall": 0.48341873731025814,
+            "rainy_recall": 0.5162636291648901
+        },
+        "persistence_test": {
+            "accuracy": 0.4638714647298338,
+            "macro_f1": 0.41998901349658213,
+            "clear_recall": 0.3505752682973992,
+            "rainy_recall": 0.5919778278613632
+        },
+        "classification_report": {
+            "Clear": {
+                "precision": 0.3521622763769545,
+                "recall": 0.48341873731025814,
+                "f1-score": 0.40748135772788396,
+                "support": 10343.0
+            },
+            "Cloudy": {
+                "precision": 0.5008176324209029,
+                "recall": 0.4528593011668649,
+                "f1-score": 0.4756326068974831,
+                "support": 31109.0
+            },
+            "Partly Cloudy": {
+                "precision": 0.25822875262382206,
+                "recall": 0.3486493005306319,
+                "f1-score": 0.29670301475304683,
+                "support": 16584.0
+            },
+            "Rainy": {
+                "precision": 0.6481970096745823,
+                "recall": 0.5162636291648901,
+                "f1-score": 0.574756293973044,
+                "support": 32834.0
+            },
+            "accuracy": 0.4602288984263233,
+            "macro avg": {
+                "precision": 0.43985141777406545,
+                "recall": 0.45029774204316125,
+                "f1-score": 0.43864331833786446,
+                "support": 90870.0
+            },
+            "weighted avg": {
+                "precision": 0.4928768174393905,
+                "recall": 0.4602288984263233,
+                "f1-score": 0.4710367052264637,
+                "support": 90870.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                5000,
+                1537,
+                3065,
+                741
+            ],
+            [
+                3467,
+                14088,
+                7539,
+                6015
+            ],
+            [
+                3859,
+                4499,
+                5782,
+                2444
+            ],
+            [
+                1872,
+                8006,
+                6005,
+                16951
+            ]
+        ],
+        "test_records": 90870,
+        "test_start": "2025-11-16T09:00:00",
+        "test_end": "2026-11-29T23:00:00",
+        "evaluation_type": "test",
+        "reference_source": "Historical Open-Meteo weather labels"
+    }
+}

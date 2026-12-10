@@ -1,0 +1,119 @@
+{
+  "model": "Histogram Gradient Boosting",
+  "records": 606240,
+  "train_rows": 424360,
+  "validation_rows": 90940,
+  "test_rows": 90940,
+  "split": {
+    "train_before": "2024-11-03T04:00",
+    "validation_before": "2025-11-17T02:00"
+  },
+  "validation": {
+    "Majority baseline": {
+      "validation_accuracy": 0.3859,
+      "validation_macro_f1": 0.1392,
+      "training_seconds": 1.58
+    },
+    "Logistic Regression": {
+      "validation_accuracy": 0.6306,
+      "validation_macro_f1": 0.7122,
+      "training_seconds": 5.45
+    },
+    "Random Forest": {
+      "validation_accuracy": 0.7201,
+      "validation_macro_f1": 0.7911,
+      "training_seconds": 56.85
+    },
+    "Extra Trees": {
+      "validation_accuracy": 0.7039,
+      "validation_macro_f1": 0.7736,
+      "training_seconds": 31.72
+    },
+    "Histogram Gradient Boosting": {
+      "validation_accuracy": 0.7191,
+      "validation_macro_f1": 0.7915,
+      "training_seconds": 12.63
+    }
+  },
+  "test_accuracy": 0.7331,
+  "test_macro_f1": 0.772,
+  "classification_report": {
+    "Clear": {
+      "precision": 0.942341027278533,
+      "recall": 0.9980674461300608,
+      "f1-score": 0.9694040356640075,
+      "support": 10349.0
+    },
+    "Cloudy": {
+      "precision": 0.6943171770757978,
+      "recall": 0.831723208267805,
+      "f1-score": 0.7568341121495327,
+      "support": 31157.0
+    },
+    "Partly Cloudy": {
+      "precision": 0.709438564397404,
+      "recall": 0.98197383493097,
+      "f1-score": 0.8237495574773681,
+      "support": 16587.0
+    },
+    "Rainy": {
+      "precision": 0.7176219728892724,
+      "recall": 0.4303284927086187,
+      "f1-score": 0.5380252740560292,
+      "support": 32847.0
+    },
+    "accuracy": 0.7330767539036728,
+    "macro avg": {
+      "precision": 0.7659296854102519,
+      "recall": 0.8105232455093636,
+      "f1-score": 0.7720032448367343,
+      "support": 90940.0
+    },
+    "weighted avg": {
+      "precision": 0.7337179897581904,
+      "recall": 0.7330767539036728,
+      "f1-score": 0.7141971946791874,
+      "support": 90940.0
+    }
+  },
+  "labels": [
+    "Clear",
+    "Cloudy",
+    "Partly Cloudy",
+    "Rainy"
+  ],
+  "confusion_matrix": [
+    [
+      10329,
+      0,
+      0,
+      20
+    ],
+    [
+      0,
+      25914,
+      0,
+      5243
+    ],
+    [
+      0,
+      0,
+      16288,
+      299
+    ],
+    [
+      632,
+      11409,
+      6671,
+      14135
+    ]
+  ],
+  "label_counts": {
+    "Rainy": 232609,
+    "Cloudy": 230140,
+    "Partly Cloudy": 96368,
+    "Clear": 47123
+  },
+  "model_size_mb": 0.77,
+  "source": "Open-Meteo historical reanalysis; labels mapped from WMO weather codes; not independent verified ground truth"
+}

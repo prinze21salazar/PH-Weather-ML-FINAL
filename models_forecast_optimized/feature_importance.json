@@ -1,0 +1,422 @@
+{
+    "1h": {
+        "algorithm": "HGB_Unbalanced",
+        "sample_size": 3000,
+        "method": "Permutation Importance",
+        "scope": "Base ML model only",
+        "scoring": "Macro F1",
+        "features": [
+            {
+                "Feature": "cloud_cover",
+                "Importance": 0.22740091525433867,
+                "Standard Deviation": 0.006807044890251064
+            },
+            {
+                "Feature": "hour_cos",
+                "Importance": 0.08313728990077,
+                "Standard Deviation": 0.004991811832496121
+            },
+            {
+                "Feature": "dew_point_depression",
+                "Importance": 0.011182990576366106,
+                "Standard Deviation": 0.0022447748149819593
+            },
+            {
+                "Feature": "cloud_cover_min_24h",
+                "Importance": 0.00801846870428898,
+                "Standard Deviation": 0.0026605098433204167
+            },
+            {
+                "Feature": "cloud_cover_mean_24h",
+                "Importance": 0.0075276042514398345,
+                "Standard Deviation": 0.0009743399670566574
+            },
+            {
+                "Feature": "temperature_2m_change_1h",
+                "Importance": 0.007307608810102506,
+                "Standard Deviation": 0.0032765962163868734
+            },
+            {
+                "Feature": "pressure_msl_change_1h",
+                "Importance": 0.0064599052585753896,
+                "Standard Deviation": 0.000920460558879867
+            },
+            {
+                "Feature": "cloud_cover_min_6h",
+                "Importance": 0.0060730698843377935,
+                "Standard Deviation": 0.0016278030013659266
+            },
+            {
+                "Feature": "wind_speed_10m",
+                "Importance": 0.005329302482843061,
+                "Standard Deviation": 0.0030786378595474826
+            },
+            {
+                "Feature": "latitude",
+                "Importance": 0.005179984534506188,
+                "Standard Deviation": 0.0012272573223000352
+            },
+            {
+                "Feature": "cloud_cover_change_1h",
+                "Importance": 0.004832601963202158,
+                "Standard Deviation": 0.0014711634419044958
+            },
+            {
+                "Feature": "cloud_cover_mean_3h",
+                "Importance": 0.004713408786317652,
+                "Standard Deviation": 0.0027213175702600263
+            },
+            {
+                "Feature": "wind_sin",
+                "Importance": 0.0043527386777792625,
+                "Standard Deviation": 0.0027002779548513604
+            },
+            {
+                "Feature": "cloud_cover_mean_6h",
+                "Importance": 0.004190804775385508,
+                "Standard Deviation": 0.0022301960981982987
+            },
+            {
+                "Feature": "temperature_2m_change_6h",
+                "Importance": 0.003989237976849432,
+                "Standard Deviation": 0.002964613189438091
+            }
+        ]
+    },
+    "3h": {
+        "algorithm": "HGB_Optimized",
+        "sample_size": 3000,
+        "method": "Permutation Importance",
+        "scope": "Base ML model only",
+        "scoring": "Macro F1",
+        "features": [
+            {
+                "Feature": "cloud_cover",
+                "Importance": 0.065651651277654,
+                "Standard Deviation": 0.00495840341287917
+            },
+            {
+                "Feature": "hour_cos",
+                "Importance": 0.03690685177217906,
+                "Standard Deviation": 0.0020400490467720215
+            },
+            {
+                "Feature": "relative_humidity_2m_mean_12h",
+                "Importance": 0.009628134752357279,
+                "Standard Deviation": 0.0037151688475216965
+            },
+            {
+                "Feature": "wind_speed_10m",
+                "Importance": 0.007484256051415765,
+                "Standard Deviation": 0.0014619350346830296
+            },
+            {
+                "Feature": "temperature_2m_change_12h",
+                "Importance": 0.007009943979551014,
+                "Standard Deviation": 0.0020298906544861084
+            },
+            {
+                "Feature": "latitude",
+                "Importance": 0.006175750622127736,
+                "Standard Deviation": 0.0021878470280029955
+            },
+            {
+                "Feature": "dew_point_depression",
+                "Importance": 0.005121438126722129,
+                "Standard Deviation": 0.0024489750084873735
+            },
+            {
+                "Feature": "dew_point",
+                "Importance": 0.004808398235866818,
+                "Standard Deviation": 0.002214894621004812
+            },
+            {
+                "Feature": "pressure_msl_mean_6h",
+                "Importance": 0.0035324787058584515,
+                "Standard Deviation": 0.0016468344836265843
+            },
+            {
+                "Feature": "temperature_2m_max_12h",
+                "Importance": 0.0027252202205967726,
+                "Standard Deviation": 0.0001045157127574265
+            },
+            {
+                "Feature": "relative_humidity_2m_lag_48h",
+                "Importance": 0.0026023830770538123,
+                "Standard Deviation": 0.001401798253955821
+            },
+            {
+                "Feature": "cloud_cover_mean_3h",
+                "Importance": 0.002492454698272639,
+                "Standard Deviation": 0.00044487267843576104
+            },
+            {
+                "Feature": "temperature_2m_change_1h",
+                "Importance": 0.0023118484726015,
+                "Standard Deviation": 0.0015035939845930582
+            },
+            {
+                "Feature": "pressure_msl_change_1h",
+                "Importance": 0.0022879792957624843,
+                "Standard Deviation": 0.001220566371447901
+            },
+            {
+                "Feature": "cloud_cover_change_3h",
+                "Importance": 0.002177277555666287,
+                "Standard Deviation": 0.0008774653351252567
+            }
+        ]
+    },
+    "6h": {
+        "algorithm": "HGB_Optimized",
+        "sample_size": 3000,
+        "method": "Permutation Importance",
+        "scope": "Base ML model only",
+        "scoring": "Macro F1",
+        "features": [
+            {
+                "Feature": "cloud_cover",
+                "Importance": 0.019515069148377733,
+                "Standard Deviation": 0.0024144401292859217
+            },
+            {
+                "Feature": "hour_sin",
+                "Importance": 0.013627724914137182,
+                "Standard Deviation": 0.0014924061599548351
+            },
+            {
+                "Feature": "relative_humidity_2m_min_12h",
+                "Importance": 0.011967223697021597,
+                "Standard Deviation": 0.003022860292413469
+            },
+            {
+                "Feature": "hour_cos",
+                "Importance": 0.00985003154532608,
+                "Standard Deviation": 0.002867555409620063
+            },
+            {
+                "Feature": "latitude",
+                "Importance": 0.004645045773847667,
+                "Standard Deviation": 0.0016384517204150468
+            },
+            {
+                "Feature": "relative_humidity_2m_lag_6h",
+                "Importance": 0.004084490128866007,
+                "Standard Deviation": 0.0011824397616789764
+            },
+            {
+                "Feature": "relative_humidity_2m_min_72h",
+                "Importance": 0.003584348981052606,
+                "Standard Deviation": 0.0003985758415635084
+            },
+            {
+                "Feature": "hour",
+                "Importance": 0.0033321156955952538,
+                "Standard Deviation": 0.0007086635253505248
+            },
+            {
+                "Feature": "cloud_cover_mean_24h",
+                "Importance": 0.003294740893861355,
+                "Standard Deviation": 0.006152228024531516
+            },
+            {
+                "Feature": "wind_direction_10m_lag_24h",
+                "Importance": 0.002865219974656885,
+                "Standard Deviation": 0.0020021334006266518
+            },
+            {
+                "Feature": "wind_speed_10m_lag_72h",
+                "Importance": 0.00280264010898947,
+                "Standard Deviation": 0.0010524288454611401
+            },
+            {
+                "Feature": "wind_speed_10m",
+                "Importance": 0.0026746053793267146,
+                "Standard Deviation": 0.0005119414983456347
+            },
+            {
+                "Feature": "relative_humidity_2m_lag_48h",
+                "Importance": 0.002291549691752881,
+                "Standard Deviation": 0.0005407068974868299
+            },
+            {
+                "Feature": "temperature_2m_lag_3h",
+                "Importance": 0.002270119113571926,
+                "Standard Deviation": 0.0009023749572783774
+            },
+            {
+                "Feature": "relative_humidity_2m_max_48h",
+                "Importance": 0.0022464827256355457,
+                "Standard Deviation": 0.0020900953768994666
+            }
+        ]
+    },
+    "12h": {
+        "algorithm": "Random_Forest",
+        "sample_size": 3000,
+        "method": "Permutation Importance",
+        "scope": "Base ML model only",
+        "scoring": "Macro F1",
+        "features": [
+            {
+                "Feature": "cloud_cover_lag_1h",
+                "Importance": 0.004653891437514361,
+                "Standard Deviation": 0.0017442366422684582
+            },
+            {
+                "Feature": "cloud_cover_min_6h",
+                "Importance": 0.0038900927464068738,
+                "Standard Deviation": 0.003521240462384416
+            },
+            {
+                "Feature": "cloud_cover_mean_12h",
+                "Importance": 0.0038874880763416866,
+                "Standard Deviation": 0.003163705805545962
+            },
+            {
+                "Feature": "cloud_cover_mean_24h",
+                "Importance": 0.003467529623840023,
+                "Standard Deviation": 0.0017449805289058587
+            },
+            {
+                "Feature": "dew_point_depression",
+                "Importance": 0.0025436663283908514,
+                "Standard Deviation": 0.0011181920026522036
+            },
+            {
+                "Feature": "cloud_cover_min_24h",
+                "Importance": 0.002334078808390853,
+                "Standard Deviation": 0.003264711933845144
+            },
+            {
+                "Feature": "pressure_msl_std_12h",
+                "Importance": 0.0022912327982428926,
+                "Standard Deviation": 0.0018219484568421263
+            },
+            {
+                "Feature": "pressure_msl_max_72h",
+                "Importance": 0.002281716546193228,
+                "Standard Deviation": 0.0023135983797420564
+            },
+            {
+                "Feature": "pressure_msl_min_24h",
+                "Importance": 0.0022775508066444905,
+                "Standard Deviation": 0.00021427868741744538
+            },
+            {
+                "Feature": "temperature_2m_max_6h",
+                "Importance": 0.0022031738275888335,
+                "Standard Deviation": 0.0014427313202426651
+            },
+            {
+                "Feature": "relative_humidity_2m_mean_12h",
+                "Importance": 0.0019925476897635908,
+                "Standard Deviation": 0.0021608929281054052
+            },
+            {
+                "Feature": "pressure_msl_change_24h",
+                "Importance": 0.0017112924670482459,
+                "Standard Deviation": 0.002064909080230317
+            },
+            {
+                "Feature": "cloud_cover_mean_3h",
+                "Importance": 0.0015174051056902245,
+                "Standard Deviation": 0.002263157376875869
+            },
+            {
+                "Feature": "wind_speed_10m_lag_12h",
+                "Importance": 0.0013826934184467121,
+                "Standard Deviation": 0.0011040068705790848
+            },
+            {
+                "Feature": "temperature_2m_max_48h",
+                "Importance": 0.0013082884427156698,
+                "Standard Deviation": 0.0014293191916783788
+            }
+        ]
+    },
+    "24h": {
+        "algorithm": "Random_Forest",
+        "sample_size": 3000,
+        "method": "Permutation Importance",
+        "scope": "Base ML model only",
+        "scoring": "Macro F1",
+        "features": [
+            {
+                "Feature": "relative_humidity_2m_mean_3h",
+                "Importance": 0.004715328055873232,
+                "Standard Deviation": 0.00068696239332381
+            },
+            {
+                "Feature": "relative_humidity_2m_min_48h",
+                "Importance": 0.004201802485122734,
+                "Standard Deviation": 0.002679453791799981
+            },
+            {
+                "Feature": "relative_humidity_2m_lag_48h",
+                "Importance": 0.003670915748688645,
+                "Standard Deviation": 0.00092532154247629
+            },
+            {
+                "Feature": "relative_humidity_2m_mean_24h",
+                "Importance": 0.0033324874548287067,
+                "Standard Deviation": 0.0010662392328547586
+            },
+            {
+                "Feature": "temperature_2m_mean_24h",
+                "Importance": 0.002876571275687856,
+                "Standard Deviation": 0.0010882661894222455
+            },
+            {
+                "Feature": "wind_direction_10m_lag_3h",
+                "Importance": 0.002540134359930446,
+                "Standard Deviation": 0.0017105719684371895
+            },
+            {
+                "Feature": "pressure_msl_min_72h",
+                "Importance": 0.002383114235222731,
+                "Standard Deviation": 0.0031422815107728743
+            },
+            {
+                "Feature": "temperature_2m_max_72h",
+                "Importance": 0.002284263324770386,
+                "Standard Deviation": 0.0007083498862304307
+            },
+            {
+                "Feature": "hour_cos",
+                "Importance": 0.001966077576498008,
+                "Standard Deviation": 0.0013023184584504768
+            },
+            {
+                "Feature": "cloud_cover_std_48h",
+                "Importance": 0.001907609493913424,
+                "Standard Deviation": 0.0006384034106820235
+            },
+            {
+                "Feature": "wind_direction_10m_lag_12h",
+                "Importance": 0.0018367281702368528,
+                "Standard Deviation": 0.00047892524867305204
+            },
+            {
+                "Feature": "cloud_cover_change_3h",
+                "Importance": 0.001652025162878712,
+                "Standard Deviation": 0.0009194506173887936
+            },
+            {
+                "Feature": "cloud_cover_change_72h",
+                "Importance": 0.0016433005065844553,
+                "Standard Deviation": 0.0016965449052173272
+            },
+            {
+                "Feature": "hour_sin",
+                "Importance": 0.001543887335929713,
+                "Standard Deviation": 0.0002947456537621504
+            },
+            {
+                "Feature": "cloud_cover_lag_6h",
+                "Importance": 0.0015185321410267443,
+                "Standard Deviation": 0.0003268354760562566
+            }
+        ]
+    }
+}

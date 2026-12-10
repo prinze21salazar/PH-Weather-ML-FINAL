@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PH Weather ML | Login</title>
+
+    <style>
+
+        :root {
+            --background: #0c1117;
+            --panel: #151e28;
+            --border: #2b3744;
+            --primary: #a6e326;
+            --primary-hover: #b8f13e;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(
+                    ellipse at 10% 20%,
+                    rgba(166, 227, 38, 0.08),
+                    transparent 40%
+                ),
+                radial-gradient(
+                    ellipse at 90% 80%,
+                    rgba(37, 99, 235, 0.08),
+                    transparent 40%
+                ),
+                var(--background);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+
+        .header {
+            width: 100%;
+            padding: 24px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            font-size: 32px;
+        }
+
+        .course {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 8px 15px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 35px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 75px;
+            flex: 1;
+        }
+
+        /* LEFT INFORMATION SECTION */
+
+        .information {
+            padding: 20px;
+        }
+
+        .weather-illustration {
+            font-size: 100px;
+            margin-bottom: 25px;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .information h1 {
+            font-size: clamp(34px, 4vw, 54px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+        }
+
+        .information h1 span {
+            color: var(--primary);
+        }
+
+        .description {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        /* FEATURE BOXES */
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            padding: 16px;
+            border: 1px solid var(--border);
+            background: rgba(21, 30, 40, 0.7);
+            border-radius: 12px;
+        }
+
+        .feature-icon {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .feature h3 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* LOGIN PANEL */
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            justify-self: center;
+            padding: 38px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .login-logo {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(166, 227, 38, 0.09);
+            border: 1px solid rgba(166, 227, 38, 0.2);
+            border-radius: 18px;
+            font-size: 34px;
+            margin-bottom: 25px;
+        }
+
+        .login-card h2 {
+            font-size: 29px;
+            margin-bottom: 8px;
+            letter-spacing: -0.7px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #0e1620;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow:
+                0 0 0 3px rgba(166, 227, 38, 0.1);
+        }
+
+        #password {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary);
+        }
+
+        /* LOGIN ERROR */
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.09);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #101710;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .login-button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow:
+                0 6px 20px rgba(166, 227, 38, 0.15);
+        }
+
+        .login-button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        .login-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 25px 0 20px;
+        }
+
+        .login-note {
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer strong {
+            color: var(--primary);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 35px 20px;
+            }
+
+            .information {
+                text-align: center;
+                padding: 10px;
+            }
+
+            .weather-illustration {
+                font-size: 65px;
+                margin-bottom: 15px;
+            }
+
+            .description {
+                margin: auto;
+            }
+
+            .features {
+                display: none;
+            }
+
+            .login-card {
+                max-width: 460px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .header {
+                padding: 18px;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+
+            .brand-icon {
+                font-size: 24px;
+            }
+
+            .course {
+                font-size: 10px;
+                padding: 6px 10px;
+            }
+
+            .login-card {
+                padding: 25px;
+                border-radius: 18px;
+            }
+
+            .information h1 {
+                font-size: 32px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+
+            .login-card h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <span class="brand-icon">🌤️</span>
+
+            <span>PH Weather ML</span>
+
+        </div>
+
+        <div class="course">
+            CPE ELEC 1
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <!-- LEFT INFORMATION -->
+
+        <section class="information">
+
+            <div class="weather-illustration">
+                🌦️
+            </div>
+
+            <div class="eyebrow">
+                MACHINE LEARNING WEATHER SYSTEM
+            </div>
+
+            <h1>
+                Intelligent weather
+                <span>forecasting.</span>
+            </h1>
+
+            <p class="description">
+
+                A machine learning-powered system for
+                weather condition classification and
+                short-term weather forecasting across
+                selected cities in the Philippines.
+
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">📍</div>
+
+                    <h3>10 Philippine Cities</h3>
+
+                    <p>Multi-location weather monitoring</p>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="feature-icon">🧠</div>
+
+                    <h3>Machine Learning</h3>
+
+                    <p>Gradient Boosting and Random Forest</p>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="feature-icon">📊</div>
+
+                    <h3>Model Analytics</h3>
+
+                    <p>Performance and prediction scores</p>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="feature-icon">⏱️</div>
+
+                    <h3>Future Forecasting</h3>
+
+                    <p>1, 3, 6, 12 and 24-hour predictions</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN CARD -->
+
+        <section class="login-card">
+
+            <div class="login-logo">
+                🌤️
+            </div>
+
+            <h2>Welcome back</h2>
+
+            <p class="login-subtitle">
+
+                Sign in to access your intelligent
+                weather dashboard.
+
+            </p>
+
+
+            <!-- FLASK LOGIN FORM -->
+
+            <form method="POST" id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FLASK ERROR MESSAGE -->
+
+                {% if error %}
+
+                <div class="error-message" role="alert">
+
+                    ⚠ {{ error }}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- SIGN IN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+
+                    Sign in →
+
+                </button>
+
+            </form>
+
+
+            <div class="login-divider"></div>
+
+            <p class="login-note">
+
+                PH Weather ML System
+
+                <br>
+
+                Powered by Machine Learning
+                and Open-Meteo
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <strong>PH Weather ML</strong>
+
+        • Academic Machine Learning Project
+
+        <br>
+
+        CPE ELEC 1 | Philippines | 2026
+
+        <br>
+
+        For educational purposes.
+        Not an official weather advisory service.
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+
+        // SHOW AND HIDE PASSWORD
+
+        togglePassword.addEventListener(
+            "click",
+            function () {
+
+                const hidden =
+                    passwordInput.type === "password";
+
+                passwordInput.type =
+                    hidden ? "text" : "password";
+
+                togglePassword.textContent =
+                    hidden ? "Hide" : "Show";
+
+                togglePassword.setAttribute(
+                    "aria-label",
+                    hidden ? "Hide password" : "Show password"
+                );
+
+                togglePassword.setAttribute(
+                    "aria-pressed",
+                    String(hidden)
+                );
+
+            }
+        );
+
+
+        // LOGIN LOADING STATE
+
+        loginForm.addEventListener(
+            "submit",
+            function () {
+
+                loginButton.disabled = true;
+
+                loginButton.textContent =
+                    "Signing in...";
+
+            }
+        );
+
+
+        // RESET BUTTON WHEN RETURNING TO PAGE
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent =
+                    "Sign in →";
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

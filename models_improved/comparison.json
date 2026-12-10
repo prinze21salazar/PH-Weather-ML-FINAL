@@ -1,0 +1,18 @@
+{
+  "Original Random Forest": {
+    "accuracy": 0.7318,
+    "macro_f1": 0.7699,
+    "rainy_precision": 0.7020124685551788,
+    "rainy_recall": 0.44434060228452754,
+    "rainy_f1": 0.5442173986772936,
+    "model_size_mib": 105.77
+  },
+  "Histogram Gradient Boosting": {
+    "accuracy": 0.7361,
+    "macro_f1": 0.7706,
+    "rainy_precision": 0.7350957155879672,
+    "rainy_recall": 0.41869158878504675,
+    "rainy_f1": 0.5335097585180284,
+    "model_size_mib": 0.77
+  }
+}

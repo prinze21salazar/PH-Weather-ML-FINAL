@@ -1,0 +1,1738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance | PH Weather ML</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #202124;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #555;
+        }
+
+        .brand {
+            color: #b5ed49;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            display: inline-block;
+            color: #b5ed49;
+            text-decoration: none;
+            border: 1px solid #b5ed49;
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin: 4px;
+        }
+
+        nav a:hover {
+            background: #b5ed49;
+            color: #202124;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .muted {
+            color: #cccccc;
+        }
+
+        .green {
+            color: #b5ed49;
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .panel {
+            background: #3d3d3d;
+            border-radius: 20px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .grid .panel {
+            margin: 0;
+        }
+
+        .value {
+            display: block;
+            color: #b5ed49;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .track {
+            height: 14px;
+            background: #252525;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0 20px;
+        }
+
+        .bar {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: #83a99e;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .bar.selected {
+            background: #b5ed49;
+        }
+
+        .scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #555;
+        }
+
+        th {
+            background: #303030;
+            color: #b5ed49;
+        }
+
+        tr:hover {
+            background: #454545;
+        }
+
+        .matrix th,
+        .matrix td {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .matrix td {
+            border: 4px solid #3d3d3d;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .note {
+            background: #303030;
+            border-left: 4px solid #b5ed49;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #dddddd;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #aaaaaa;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 14px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .value {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <header>
+        <div class="brand">☀ PH Weather ML</div>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <h1>Model Performance</h1>
+
+    {% if metrics %}
+
+    <p class="muted">
+        Selected Model:
+        <strong class="green">{{ metrics.model }}</strong>
+    </p>
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="grid">
+
+        <section class="panel">
+            Full Test Accuracy
+            <span class="value">
+                {{ (metrics.test_accuracy * 100) | round(2) }}%
+            </span>
+        </section>
+
+        <section class="panel">
+            Full Test Macro F1
+            <span class="value">
+                {{ (metrics.test_macro_f1 * 100) | round(2) }}%
+            </span>
+        </section>
+
+        <section class="panel">
+            Dataset Records
+            <span class="value">
+                {{ "{:,}".format(metrics.records) }}
+            </span>
+        </section>
+
+        <section class="panel">
+            Rainy Recall
+            <span class="value">
+                {{ (metrics.classification_report['Rainy']['recall'] * 100) | round(2) }}%
+            </span>
+        </section>
+
+    </div>
+
+    <!-- DATASET SPLIT -->
+
+    <section class="panel">
+
+        <h2>Chronological Dataset Split</h2>
+
+        <div class="grid">
+
+            <div>
+                Training Records
+                <span class="value">
+                    {{ "{:,}".format(metrics.train_rows) }}
+                </span>
+                <p class="muted">
+                    {{ (metrics.train_rows / metrics.records * 100) | round(2) }}%
+                </p>
+            </div>
+
+            <div>
+                Validation Records
+                <span class="value">
+                    {{ "{:,}".format(metrics.validation_rows) }}
+                </span>
+                <p class="muted">
+                    {{ (metrics.validation_rows / metrics.records * 100) | round(2) }}%
+                </p>
+            </div>
+
+            <div>
+                Testing Records
+                <span class="value">
+                    {{ "{:,}".format(metrics.test_rows) }}
+                </span>
+                <p class="muted">
+                    {{ (metrics.test_rows / metrics.records * 100) | round(2) }}%
+                </p>
+            </div>
+
+        </div>
+
+        {% if metrics.split is defined %}
+
+        <div class="note">
+
+            <p>
+                Training before:
+                {{ metrics.split.train_before }}
+            </p>
+
+            <p>
+                Validation starts:
+                {{ metrics.split.train_before }}
+            </p>
+
+            <p>
+                Testing starts:
+                {{ metrics.split.validation_before }}
+            </p>
+
+            <p>All timestamps use Philippine time.</p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- ALGORITHM COMPARISON -->
+
+    <section class="panel">
+
+        <h2>Validation Algorithm Comparison</h2>
+
+        <p class="muted">
+            Higher Macro F1 indicates better balanced
+            classification performance across weather classes.
+        </p>
+
+        {% for name, score in metrics.validation.items() %}
+
+        <div class="line">
+
+            <span>{{ name }}</span>
+
+            <strong>
+                {{ (score.validation_macro_f1 * 100) | round(2) }}%
+            </strong>
+
+        </div>
+
+        <div class="track">
+
+            <span
+                class="bar {{ 'selected' if name == metrics.model else '' }}"
+                data-width="{{ score.validation_macro_f1 * 100 }}">
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Validation Accuracy</th>
+                        <th>Macro F1</th>
+                        <th>Training Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for name, score in metrics.validation.items() %}
+
+                    <tr>
+
+                        <td>{{ name }}</td>
+
+                        <td>
+                            {{ (score.validation_accuracy * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (score.validation_macro_f1 * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ score.training_seconds }} seconds
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            Histogram Gradient Boosting was selected
+            based on the highest validation Macro F1-score.
+        </p>
+
+    </section>
+
+    <!-- DATASET DISTRIBUTION -->
+
+    {% if metrics.label_counts is defined %}
+
+    <section class="panel">
+
+        <h2>Dataset Class Distribution</h2>
+
+        {% for name, count in metrics.label_counts.items() %}
+
+        <div class="line">
+
+            <span>
+                {{ name }} -
+                {{ "{:,}".format(count) }} records
+            </span>
+
+            <strong>
+                {{ (count / metrics.records * 100) | round(2) }}%
+            </strong>
+
+        </div>
+
+        <div class="track">
+
+            <span
+                class="bar"
+                data-width="{{ count / metrics.records * 100 }}">
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+        <p class="note">
+            Class weighting was used during training
+            to address class imbalance.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <!-- CLASSIFICATION REPORT -->
+
+    <section class="panel">
+
+        <h2>Per-Class Test Metrics</h2>
+
+        <div class="scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Weather Class</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-score</th>
+                        <th>Support</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for label in metrics.labels %}
+
+                    {% set report = metrics.classification_report[label] %}
+
+                    <tr>
+
+                        <td>{{ label }}</td>
+
+                        <td>
+                            {{ (report['precision'] * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (report['recall'] * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (report['f1-score'] * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ "{:,}".format(report['support'] | int) }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            Rainy recall is
+            {{ (metrics.classification_report['Rainy']['recall'] * 100) | round(2) }}%.
+            The model still misses many rainy records.
+        </p>
+
+    </section>
+
+    <!-- CONFUSION MATRIX -->
+
+    <section class="panel">
+
+        <h2>Confusion Matrix</h2>
+
+        <p class="muted">
+            Rows represent reference weather classes.
+            Columns represent predicted weather classes.
+        </p>
+
+        <div class="scroll">
+
+            <table class="matrix">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Reference / Predicted</th>
+
+                        {% for label in metrics.labels %}
+
+                        <th>{{ label }}</th>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in metrics.confusion_matrix %}
+
+                    {% set row_index = loop.index0 %}
+                    {% set row_total = row | sum %}
+
+                    <tr>
+
+                        <th>{{ metrics.labels[row_index] }}</th>
+
+                        {% for number in row %}
+
+                        <td
+                            class="matrix-cell"
+                            data-count="{{ number }}"
+                            data-total="{{ row_total }}"
+                            data-correct="{{ 1 if row_index == loop.index0 else 0 }}">
+
+                            {{ "{:,}".format(number) }}
+
+                        </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="green">
+            Green: Correct classifications
+        </p>
+
+        <p>Orange: Incorrect classifications</p>
+
+        <p class="muted">
+            Color intensity represents the fraction of each row.
+        </p>
+
+    </section>
+
+    <!-- MODEL COMPARISON -->
+
+    {% if metrics.comparison_2026 is defined and metrics.comparison_2026 %}
+
+    <section class="panel">
+
+        <h2>Original Random Forest vs HGB</h2>
+
+        <p class="muted">
+            Common evaluation period:
+            January 1 to November 30, 2026.
+            Total records: 80,160.
+        </p>
+
+        <div class="scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Macro F1</th>
+                        <th>Rainy Precision</th>
+                        <th>Rainy Recall</th>
+                        <th>Rainy F1</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for name, result in metrics.comparison_2026.items() %}
+
+                    <tr>
+
+                        <td>{{ name }}</td>
+
+                        <td>
+                            {{ (result.accuracy * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (result.macro_f1 * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (result.rainy_precision * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (result.rainy_recall * 100) | round(2) }}%
+                        </td>
+
+                        <td>
+                            {{ (result.rainy_f1 * 100) | round(2) }}%
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            HGB achieved slightly higher overall accuracy
+            but lower Rainy recall on the common 2026 period.
+            This period is a subset of the HGB test set,
+            not a separate independent test.
+        </p>
+
+    </section>
+
+    <!-- MODEL SIZE -->
+
+    <section class="panel">
+
+        <h2>Model Size Comparison</h2>
+
+        {% set original = metrics.comparison_2026['Original Random Forest'] %}
+        {% set improved = metrics.comparison_2026['Histogram Gradient Boosting'] %}
+
+        {% set original_size = original.model_size_mib %}
+        {% set improved_size = improved.model_size_mib %}
+
+        {% set reduction = (1 - improved_size / original_size) * 100 %}
+
+        <div class="line">
+
+            <span>Original Random Forest</span>
+
+            <strong>{{ original_size }} MiB</strong>
+
+        </div>
+
+        <div class="track">
+
+            <span class="bar" data-width="100"></span>
+
+        </div>
+
+        <div class="line">
+
+            <span>Histogram Gradient Boosting</span>
+
+            <strong>{{ improved_size }} MiB</strong>
+
+        </div>
+
+        <div class="track">
+
+            <span
+                class="bar selected"
+                data-width="{{ improved_size / original_size * 100 }}">
+            </span>
+
+        </div>
+
+        <div class="grid">
+
+            <div>
+                Original Model
+                <span class="value">
+                    {{ original_size }} MiB
+                </span>
+            </div>
+
+            <div>
+                New HGB Model
+                <span class="value">
+                    {{ improved_size }} MiB
+                </span>
+            </div>
+
+            <div>
+                Size Reduction
+                <span class="value">
+                    {{ reduction | round(2) }}%
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <section class="panel">
+
+        <h2>Model Comparison</h2>
+
+        <p>
+            Comparison data is unavailable.
+            Check models_improved/comparison.json
+            and the Flask performance route.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <!-- MODEL INFORMATION -->
+
+    <section class="panel">
+
+        <h2>About the Machine Learning Model</h2>
+
+        <p>
+            <strong>Algorithm:</strong>
+            {{ metrics.model }}
+        </p>
+
+        <p>
+            <strong>Learning Type:</strong>
+            Supervised Machine Learning
+        </p>
+
+        <p>
+            <strong>Task:</strong>
+            Multiclass Weather Classification
+        </p>
+
+        <p>
+            <strong>Dataset Coverage:</strong>
+            January 2020 to November 2026
+        </p>
+
+        <p>
+            <strong>Input Features:</strong>
+            Temperature, Humidity, Atmospheric Pressure,
+            Wind Speed, Wind Direction, and Cloud Cover.
+        </p>
+
+        <p>
+            <strong>Output Classes:</strong>
+            {{ metrics.labels | join(', ') }}
+        </p>
+
+        <p>
+            <strong>Data Source:</strong>
+            {{ metrics.source }}
+        </p>
+
+        <p class="note">
+            This educational system is not a replacement
+            for official PAGASA weather forecasts or
+            emergency warnings.
+        </p>
+
+    </section>
+
+    {% else %}
+
+    <section class="panel">
+
+        <h2>Model Metrics Unavailable</h2>
+
+        <p>
+            Please check models_improved/metrics.json.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <footer>
+        PH Weather ML System |
+        Computer Engineering Project
+        <p>
+            Historical evaluation measures agreement
+            with reference weather labels, not independently
+            observed local weather or future forecast accuracy.
+        </p>
+    </footer>
+
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Display all progress bars.
+
+        const bars = document.querySelectorAll(".bar");
+
+        bars.forEach(function (bar) {
+
+            const value = Number(bar.dataset.width);
+
+            if (Number.isFinite(value)) {
+
+                const width = Math.max(
+                    0,
+                    Math.min(100, value)
+                );
+
+                bar.style.width = width + "%";
+
+            }
+
+        });
+
+        // Generate confusion matrix colors.
+
+        const cells = document.querySelectorAll(".matrix-cell");
+
+        cells.forEach(function (cell) {
+
+            const count = Number(cell.dataset.count);
+            const total = Number(cell.dataset.total);
+
+            const correct =
+                cell.dataset.correct === "1";
+
+            if (count === 0) {
+
+                cell.style.backgroundColor = "#292929";
+
+                return;
+
+            }
+
+            const ratio = total > 0
+                ? count / total
+                : 0;
+
+            const opacity = Math.min(
+                0.9,
+                0.15 + ratio * 0.75
+            );
+
+            if (correct) {
+
+                cell.style.backgroundColor =
+                    "rgba(77, 155, 66, " + opacity + ")";
+
+            } else {
+
+                cell.style.backgroundColor =
+                    "rgba(190, 115, 45, " + opacity + ")";
+
+            }
+
+        });
+
+    });
+</script>
+<style>
+.fp-section {
+    max-width: 1180px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #414141;
+    color: #f5f5f5;
+    border-radius: 22px;
+    box-sizing: border-box;
+}
+
+.fp-section h2 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.fp-description {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.fp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.fp-card {
+    background: #303030;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.fp-card span {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.fp-card strong {
+    display: block;
+    color: #a6e326;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.fp-table-wrap {
+    overflow-x: auto;
+}
+
+.fp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.fp-table th,
+.fp-table td {
+    padding: 13px;
+    border: 1px solid #666;
+    text-align: left;
+}
+
+.fp-table th {
+    background: #303030;
+    color: #a6e326;
+}
+
+.fp-table tr:hover {
+    background: #494949;
+}
+
+.fp-chart {
+    background: #303030;
+    padding: 22px;
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+.fp-bar-row {
+    margin-bottom: 22px;
+}
+
+.fp-bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.fp-track {
+    height: 15px;
+    background: #202124;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.fp-bar {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.fp-accuracy {
+    background: #a6e326;
+}
+
+.fp-f1 {
+    background: #80a99d;
+}
+
+.fp-baseline {
+    background: #e5ad52;
+}
+
+.fp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.fp-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.fp-select {
+    background: #303030;
+    color: white;
+    padding: 12px 18px;
+    border: 1px solid #777;
+    border-radius: 12px;
+}
+
+.fp-button {
+    background: #a6e326;
+    color: #203010;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fp-note {
+    background: #303030;
+    border-left: 4px solid #a6e326;
+    padding: 16px;
+    border-radius: 8px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.fp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+@media (max-width: 800px) {
+    .fp-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .fp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fp-section {
+        padding: 15px;
+    }
+}
+</style>
+
+<section class="fp-section" id="futurePerformance">
+
+    <div class="fp-header">
+        <h2>🔮 Future Forecast Model Performance</h2>
+
+        <button class="fp-button"
+                id="fpRefresh">
+            ↻ Refresh Results
+        </button>
+    </div>
+
+    <p class="fp-description">
+        Evaluation of the hybrid machine learning forecasting
+        system for the next 1, 3, 6, 12 and 24 hours.
+    </p>
+
+    <p id="fpStatus">Loading evaluation results...</p>
+
+    <div class="fp-grid">
+
+        <div class="fp-card">
+            <span>Best Validation Accuracy</span>
+            <strong id="fpBestAccuracy">--</strong>
+            <span id="fpBestHorizon">--</span>
+        </div>
+
+        <div class="fp-card">
+            <span>Best Macro F1</span>
+            <strong id="fpBestF1">--</strong>
+            <span>Validation dataset</span>
+        </div>
+
+        <div class="fp-card">
+            <span>Best Rainy Recall</span>
+            <strong id="fpBestRain">--</strong>
+            <span>Rain detection</span>
+        </div>
+
+        <div class="fp-card">
+            <span>Validation Records</span>
+            <strong id="fpRecords">--</strong>
+            <span>Per forecast horizon</span>
+        </div>
+
+    </div>
+
+    <h2>Forecast Horizon Evaluation</h2>
+
+    <div class="fp-table-wrap">
+        <table class="fp-table">
+            <thead>
+                <tr>
+                    <th>Horizon</th>
+                    <th>Algorithm</th>
+                    <th>Accuracy</th>
+                    <th>Macro F1</th>
+                    <th>Clear Recall</th>
+                    <th>Rainy Recall</th>
+                    <th>Persistence Accuracy</th>
+                </tr>
+            </thead>
+
+            <tbody id="fpTable"></tbody>
+        </table>
+    </div>
+
+    <h2>Forecast Performance Comparison</h2>
+
+    <div class="fp-legend">
+        <span>
+            <i class="fp-dot fp-accuracy"></i>
+            ML Accuracy
+        </span>
+
+        <span>
+            <i class="fp-dot fp-f1"></i>
+            Macro F1
+        </span>
+
+        <span>
+            <i class="fp-dot fp-baseline"></i>
+            Persistence Accuracy
+        </span>
+    </div>
+
+    <div class="fp-chart" id="fpChart"></div>
+
+    <div class="fp-header">
+        <h2>Confusion Matrix</h2>
+
+        <select id="fpHorizon" class="fp-select">
+            <option value="1h">Next 1 Hour</option>
+            <option value="3h">Next 3 Hours</option>
+            <option value="6h">Next 6 Hours</option>
+            <option value="12h">Next 12 Hours</option>
+            <option value="24h">Next 24 Hours</option>
+        </select>
+    </div>
+
+    <p class="fp-description">
+        Rows represent actual reference classes.
+        Columns represent predicted classes.
+    </p>
+
+    <div class="fp-table-wrap" id="fpMatrix"></div>
+
+    <h2>Class-Level Performance</h2>
+
+    <div class="fp-table-wrap">
+        <table class="fp-table">
+            <thead>
+                <tr>
+                    <th>Weather Class</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1 Score</th>
+                    <th>Support</th>
+                </tr>
+            </thead>
+
+            <tbody id="fpClassMetrics"></tbody>
+        </table>
+    </div>
+
+    <h2>Forecast Feature Importance</h2>
+
+    <p class="fp-description" id="fpFeatureDescription">
+        Permutation importance of the selected base ML model.
+    </p>
+
+    <div class="fp-chart" id="fpFeatures"></div>
+
+    <div class="fp-note">
+        <strong>Evaluation Limitations</strong>
+
+        <p>
+            These results represent validation performance,
+            not final independent test performance.
+        </p>
+
+        <p>
+            Forecast model scores are not calibrated
+            probabilities or verified real-world accuracy.
+            Longer forecasting horizons generally introduce
+            greater uncertainty.
+        </p>
+
+        <p>
+            The persistence baseline assumes that the current
+            weather class remains unchanged at the future
+            forecast time.
+        </p>
+
+        <p>
+            This system is intended for educational and
+            research purposes and is not a replacement
+            for official weather advisories.
+        </p>
+    </div>
+
+</section>
+
+<script>
+(() => {
+
+    const horizons = ["1h", "3h", "6h", "12h", "24h"];
+
+    const $ = id => document.getElementById(id);
+
+    let forecastData = null;
+
+    const percent = value => {
+        if (value === null || value === undefined) {
+            return "N/A";
+        }
+
+        const number = Number(value);
+
+        return Number.isFinite(number)
+            ? (number * 100).toFixed(2) + "%"
+            : "N/A";
+    };
+
+    const numberFormat = value =>
+        Number(value || 0).toLocaleString();
+
+    const safeDivide = (a, b) =>
+        b > 0 ? a / b : 0;
+
+    const algorithmName = value =>
+        String(value || "Unknown").replace(/_/g, " ");
+
+    function createCell(row, value, heading = false) {
+
+        const cell = document.createElement(
+            heading ? "th" : "td"
+        );
+
+        cell.textContent = value;
+
+        row.appendChild(cell);
+
+        return cell;
+    }
+
+    function addBar(container, value, type, maximum = 1) {
+
+        const track = document.createElement("div");
+
+        track.className = "fp-track";
+
+        const bar = document.createElement("div");
+
+        bar.className = "fp-bar " + type;
+
+        const width = Math.max(
+            0,
+            Math.min(
+                100,
+                safeDivide(Number(value) || 0, maximum) * 100
+            )
+        );
+
+        bar.style.width = width + "%";
+
+        track.appendChild(bar);
+
+        container.appendChild(track);
+    }
+
+    function renderSummary() {
+
+        const records = horizons
+            .map(h => forecastData.metrics[h])
+            .filter(Boolean);
+
+        const bestAccuracy = records.reduce(
+            (a, b) =>
+                a.optimized_validation.accuracy >
+                b.optimized_validation.accuracy ? a : b
+        );
+
+        const bestF1 = Math.max(
+            ...records.map(
+                r => r.optimized_validation.macro_f1
+            )
+        );
+
+        const bestRain = Math.max(
+            ...records.map(
+                r => r.optimized_validation.rainy_recall
+            )
+        );
+
+        $("fpBestAccuracy").textContent =
+            percent(bestAccuracy.optimized_validation.accuracy);
+
+        $("fpBestHorizon").textContent =
+            bestAccuracy.horizon + " hour forecast";
+
+        $("fpBestF1").textContent = percent(bestF1);
+
+        $("fpBestRain").textContent = percent(bestRain);
+
+        $("fpRecords").textContent =
+            numberFormat(bestAccuracy.validation_records);
+    }
+
+    function renderTable() {
+
+        const table = $("fpTable");
+
+        table.replaceChildren();
+
+        horizons.forEach(h => {
+
+            const item = forecastData.metrics[h];
+
+            if (!item) return;
+
+            const metrics = item.optimized_validation;
+
+            const baseline = item.persistence_validation;
+
+            const row = document.createElement("tr");
+
+            createCell(row, item.horizon + " hour(s)");
+
+            createCell(row, algorithmName(item.algorithm));
+
+            createCell(row, percent(metrics.accuracy));
+
+            createCell(row, percent(metrics.macro_f1));
+
+            createCell(row, percent(metrics.clear_recall));
+
+            createCell(row, percent(metrics.rainy_recall));
+
+            createCell(row, percent(baseline?.accuracy));
+
+            table.appendChild(row);
+        });
+    }
+
+    function renderChart() {
+
+        const chart = $("fpChart");
+
+        chart.replaceChildren();
+
+        horizons.forEach(h => {
+
+            const item = forecastData.metrics[h];
+
+            if (!item) return;
+
+            const metrics = item.optimized_validation;
+
+            const row = document.createElement("div");
+
+            row.className = "fp-bar-row";
+
+            const label = document.createElement("div");
+
+            label.className = "fp-bar-label";
+
+            label.textContent =
+                item.horizon + " hour(s) — " +
+                percent(metrics.accuracy);
+
+            row.appendChild(label);
+
+            addBar(row, metrics.accuracy, "fp-accuracy");
+
+            addBar(row, metrics.macro_f1, "fp-f1");
+
+            addBar(
+                row,
+                item.persistence_validation?.accuracy,
+                "fp-baseline"
+            );
+
+            chart.appendChild(row);
+        });
+    }
+
+    function renderMatrix(horizon) {
+
+        const item = forecastData.metrics[horizon];
+
+        const container = $("fpMatrix");
+
+        container.replaceChildren();
+
+        if (!item?.confusion_matrix) {
+            container.textContent =
+                "Confusion matrix unavailable.";
+            return;
+        }
+
+        const matrix = item.confusion_matrix;
+
+        const labels = item.labels;
+
+        const maximum = Math.max(
+            ...matrix.flat(),
+            1
+        );
+
+        const table = document.createElement("table");
+
+        table.className = "fp-table";
+
+        const header = document.createElement("tr");
+
+        createCell(header, "Actual / Predicted", true);
+
+        labels.forEach(label =>
+            createCell(header, label, true)
+        );
+
+        table.appendChild(header);
+
+        matrix.forEach((values, i) => {
+
+            const row = document.createElement("tr");
+
+            createCell(row, labels[i], true);
+
+            values.forEach((value, j) => {
+
+                const cell = createCell(
+                    row,
+                    numberFormat(value)
+                );
+
+                const opacity =
+                    0.08 + (value / maximum) * 0.65;
+
+                cell.style.backgroundColor =
+                    i === j
+                    ? `rgba(166,227,38,${opacity})`
+                    : `rgba(220,90,90,${opacity})`;
+
+                cell.style.textAlign = "center";
+            });
+
+            table.appendChild(row);
+        });
+
+        container.appendChild(table);
+    }
+
+    function renderClassMetrics(horizon) {
+
+        const item = forecastData.metrics[horizon];
+
+        const table = $("fpClassMetrics");
+
+        table.replaceChildren();
+
+        if (!item?.confusion_matrix) return;
+
+        const matrix = item.confusion_matrix;
+
+        item.labels.forEach((label, i) => {
+
+            const truePositive = matrix[i][i];
+
+            const support = matrix[i].reduce(
+                (a, b) => a + b, 0
+            );
+
+            const predicted = matrix.reduce(
+                (sum, row) => sum + row[i], 0
+            );
+
+            const precision =
+                safeDivide(truePositive, predicted);
+
+            const recall =
+                safeDivide(truePositive, support);
+
+            const f1 = safeDivide(
+                2 * precision * recall,
+                precision + recall
+            );
+
+            const row = document.createElement("tr");
+
+            createCell(row, label);
+
+            createCell(row, percent(precision));
+
+            createCell(row, percent(recall));
+
+            createCell(row, percent(f1));
+
+            createCell(row, numberFormat(support));
+
+            table.appendChild(row);
+        });
+    }
+
+    function renderFeatures(horizon) {
+
+        const container = $("fpFeatures");
+
+        container.replaceChildren();
+
+        const item =
+            forecastData.feature_importance?.[horizon];
+
+        if (!item?.features?.length) {
+
+            container.textContent =
+                "Feature importance unavailable.";
+
+            return;
+        }
+
+        $("fpFeatureDescription").textContent =
+            algorithmName(item.algorithm) +
+            " | " + item.method +
+            " | " + item.scope +
+            " | Sample: " +
+            numberFormat(item.sample_size) +
+            " | Scoring: " + item.scoring;
+
+        const features = [...item.features].sort(
+            (a, b) => b.Importance - a.Importance
+        );
+
+        const maximum = Math.max(
+            ...features.map(f => f.Importance),
+            0.000001
+        );
+
+        features.forEach((feature, index) => {
+
+            const row = document.createElement("div");
+
+            row.className = "fp-bar-row";
+
+            const label = document.createElement("div");
+
+            label.className = "fp-bar-label";
+
+            const name = document.createElement("span");
+
+            name.textContent =
+                (index + 1) + ". " +
+                feature.Feature.replace(/_/g, " ");
+
+            const score = document.createElement("strong");
+
+            score.textContent =
+                (feature.Importance * 100).toFixed(2) +
+                " pp";
+
+            label.append(name, score);
+
+            row.appendChild(label);
+
+            addBar(
+                row,
+                feature.Importance,
+                index === 0 ? "fp-accuracy" : "fp-f1",
+                maximum
+            );
+
+            container.appendChild(row);
+        });
+    }
+
+    function renderSelectedHorizon() {
+
+        if (!forecastData) return;
+
+        const horizon = $("fpHorizon").value;
+
+        renderMatrix(horizon);
+
+        renderClassMetrics(horizon);
+
+        renderFeatures(horizon);
+    }
+
+    async function loadForecastPerformance() {
+
+        const status = $("fpStatus");
+
+        const button = $("fpRefresh");
+
+        status.textContent =
+            "Loading evaluation results...";
+
+        status.style.color = "#ccc";
+
+        button.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                "/api/forecast-performance",
+                {
+                    cache: "no-store",
+                    credentials: "same-origin"
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "HTTP " + response.status
+                );
+            }
+
+            const data = await response.json();
+
+            if (!data.metrics ||
+                !Object.keys(data.metrics).length) {
+
+                throw new Error(
+                    "Forecast metrics are unavailable."
+                );
+            }
+
+            if (
+                String(data.evaluation_type).toLowerCase()
+                !== "validation"
+            ) {
+                throw new Error(
+                    "Unexpected evaluation type."
+                );
+            }
+
+            forecastData = data;
+
+            renderSummary();
+
+            renderTable();
+
+            renderChart();
+
+            renderSelectedHorizon();
+
+            status.textContent =
+                "✓ Evaluation Type: Validation";
+
+            status.style.color = "#a6e326";
+
+        } catch (error) {
+
+            console.error(error);
+
+            status.textContent =
+                "Unable to load forecast evaluation: " +
+                error.message;
+
+            status.style.color = "#ff9292";
+
+        } finally {
+
+            button.disabled = false;
+        }
+    }
+
+    $("fpHorizon").addEventListener(
+        "change",
+        renderSelectedHorizon
+    );
+
+    $("fpRefresh").addEventListener(
+        "click",
+        loadForecastPerformance
+    );
+
+    loadForecastPerformance();
+
+})();
+</script>
+
+</body>
+</html>

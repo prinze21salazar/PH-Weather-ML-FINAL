@@ -1,0 +1,32 @@
+[
+  {
+    "feature": "cloud_cover",
+    "importance": 0.4712613663348725,
+    "std": 0.003999382801750892
+  },
+  {
+    "feature": "relative_humidity_2m",
+    "importance": 0.08262990962054365,
+    "std": 0.0037647892282127475
+  },
+  {
+    "feature": "temperature_2m",
+    "importance": 0.06389812023336572,
+    "std": 0.0022818374246431866
+  },
+  {
+    "feature": "wind_speed_10m",
+    "importance": 0.02952742698269979,
+    "std": 0.0018360166984479505
+  },
+  {
+    "feature": "wind_direction_10m",
+    "importance": 0.019988002058025,
+    "std": 0.0018440003122457572
+  },
+  {
+    "feature": "pressure_msl",
+    "importance": 0.010644004790043104,
+    "std": 0.0003980400896446419
+  }
+]

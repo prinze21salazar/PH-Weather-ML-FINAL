@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PH Weather ML Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='ml_features.css') }}">
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="brand">
+            ☀ PH Weather <span>ML</span>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('performance') }}">
+                Model Performance
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+        </nav>
+    </header>
+
+    <!-- TOOLBAR -->
+
+    <section class="toolbar">
+
+        <label class="toggle">
+            🌙
+            <input
+                id="dark"
+                type="checkbox"
+                checked
+            >
+            Dark mode
+        </label>
+
+        <select id="city" aria-label="Select Philippine city">
+            {% for city in cities %}
+            <option value="{{ city }}">
+                {{ city }}, Philippines
+            </option>
+            {% endfor %}
+        </select>
+
+        <button
+            class="primary"
+            id="refresh"
+            type="button"
+        >
+            ↻ Refresh
+        </button>
+
+    </section>
+
+    <p id="status" aria-live="polite"></p>
+
+    <div id="rainAlert" class="rain-alert" role="alert" hidden></div>
+    <p id="updated" class="updated-note" aria-live="polite"></p>
+    <div id="favorites" class="favorites" hidden></div>
+
+    <!-- QUICK ACTIONS -->
+
+    <section class="actions" aria-label="Quick actions">
+        <button class="action-btn" id="prevCity" type="button">◀ Prev city</button>
+        <button class="action-btn" id="nextCity" type="button">Next city ▶</button>
+        <button class="action-btn" id="randomCity" type="button">🎲 Random city</button>
+        <button class="action-btn" id="favBtn" type="button">☆ Favorite this city</button>
+        <button class="action-btn" id="unitBtn" type="button">🌡 Switch to °F</button>
+        <button class="action-btn" id="autoBtn" type="button">⏱ Auto-refresh: OFF</button>
+        <button class="action-btn" id="compareBtn" type="button">📊 Compare all cities</button>
+        <button class="action-btn" id="copyBtn" type="button">📋 Copy summary</button>
+        <button class="action-btn" id="csvBtn" type="button">⬇ Download hourly CSV</button>
+        <button class="action-btn" id="mlBtn" type="button">🧠 Hide ML panels</button>
+        <button class="action-btn" id="fullBtn" type="button">⛶ Fullscreen</button>
+        <button class="action-btn" id="printBtn" type="button">🖨 Print</button>
+    </section>
+
+    <section class="card" id="compareBox" hidden>
+        <h2>All Cities Comparison</h2>
+        <p class="ml-description" id="compareNote"></p>
+        <div class="actions">
+            <button class="action-btn" id="fAll" type="button">All</button>
+            <button class="action-btn" id="fRain" type="button">🌧 Wet weather only</button>
+            <button class="action-btn" id="fDiff" type="button">✗ Disagreements only</button>
+            <button class="action-btn" id="fSort" type="button">↕ Sort by temperature</button>
+        </div>
+        <div class="table-scroll">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>City</th><th>Temp</th><th>Humidity</th>
+                        <th>ML</th><th>Open-Meteo</th><th>Match</th>
+                    </tr>
+                </thead>
+                <tbody id="compareBody"></tbody>
+            </table>
+        </div>
+        <button class="action-btn" id="closeCompare" type="button">✕ Close</button>
+    </section>
+
+    <!-- CURRENT WEATHER -->
+
+    <section class="top-grid">
+
+        <article class="card clock">
+            <h2 id="cityName">Cabadbaran</h2>
+
+            <div id="clock" class="time">
+                --:--
+            </div>
+
+            <div id="date">
+                Philippine Time
+            </div>
+        </article>
+
+        <article class="card hero">
+
+            <div>
+                <div id="temp" class="temperature">
+                    --°C
+                </div>
+
+                <div id="feels">
+                    Feels like: --°C
+                </div>
+
+                <p>
+                    ☀ Sunrise:
+                    <span id="sunrise">--</span>
+                </p>
+
+                <p>
+                    ☾ Sunset:
+                    <span id="sunset">--</span>
+                </p>
+            </div>
+
+            <div class="condition">
+
+                <div id="icon" class="big-icon">
+                    ☀️
+                </div>
+
+                <h2 id="condition">
+                    Loading...
+                </h2>
+
+                <p id="ml">
+                    ML model not loaded
+                </p>
+            </div>
+
+            <div class="stats">
+
+                <p>
+                    💧 <b id="humidity">--</b>%
+                    <small>Humidity</small>
+                </p>
+
+                <p>
+                    🌬 <b id="wind">--</b> km/h
+                    <small>Wind Speed</small>
+                </p>
+
+                <p>
+                    ◉ <b id="pressure">--</b> hPa
+                    <small>Pressure</small>
+                </p>
+
+                <p>
+                    ☁ <b id="cloud">--</b>%
+                    <small>Cloud Cover</small>
+                </p>
+
+            </div>
+        </article>
+
+    </section>
+
+    <!-- FORECASTS -->
+
+    <section class="bottom-grid">
+
+        <article class="card">
+            <h2>5 Days Forecast</h2>
+            <div id="days" class="forecast"></div>
+        </article>
+
+        <article class="card">
+            <h2>Hourly Forecast</h2>
+            <div id="hours" class="hours"></div>
+        </article>
+
+    </section>
+
+    <!-- NEW ML ANALYTICS -->
+
+    <section class="ml-section">
+
+        <div class="ml-section-heading">
+            <div>
+                <h2>Machine Learning Insights</h2>
+                <p>
+                    Explore the prediction, compare it
+                    with Open-Meteo, and understand
+                    the model's input features.
+                </p>
+            </div>
+
+            <span class="ml-model-tag" id="modelName">
+                Histogram Gradient Boosting
+            </span>
+        </div>
+
+        <div class="ml-insights-grid">
+
+            <!-- PROBABILITY CHART -->
+
+            <article class="card ml-panel">
+                <h2>Prediction Probabilities</h2>
+
+                <p class="ml-description">
+                    Raw class probabilities estimated
+                    by the Histogram Gradient Boosting model.
+                </p>
+
+                <div id="probabilityChart">
+                    Loading probabilities...
+                </div>
+
+                <p class="ml-footnote">
+                    Probabilities are not calibrated. The Histogram Gradient Boosting model selects the weather class with the highest estimated probability.
+                </p>
+            </article>
+
+            <!-- ML VS API -->
+
+            <article class="card ml-panel">
+                <h2>ML vs API Comparison</h2>
+
+                <p class="ml-description">
+                    Compare the trained model's output
+                    with Open-Meteo's current
+                    weather-code classification.
+                </p>
+
+                <div class="comparison-grid">
+
+                    <div class="comparison-item">
+                        <span>Random Forest</span>
+
+                        <div class="comparison-icon"
+                             id="mlCompareIcon">
+                            --
+                        </div>
+
+                        <strong id="mlCompare">
+                            Loading...
+                        </strong>
+                    </div>
+
+                    <div class="comparison-item">
+                        <span>Open-Meteo</span>
+
+                        <div class="comparison-icon"
+                             id="apiCompareIcon">
+                            --
+                        </div>
+
+                        <strong id="apiCompare">
+                            Loading...
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div id="comparisonResult"
+                     class="comparison-result"
+                     aria-live="polite">
+                    Waiting for comparison...
+                </div>
+
+                <p class="ml-footnote">
+                    Agreement does not prove accuracy.
+                    Open-Meteo is a reference source,
+                    not independent verified ground truth.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- FEATURE IMPORTANCE -->
+
+        <article class="card ml-panel ml-importance-panel">
+
+            <h2>Permutation Feature Importance</h2>
+
+            <p class="ml-description">
+                Macro F1 decrease after feature shuffling
+                of the six meteorological inputs
+                used by the trained model.
+            </p>
+
+            <div id="featureImportance">
+                Loading feature importance...
+            </div>
+
+            <p class="ml-footnote">
+                Feature importance describes how the
+                model uses its inputs. It does not
+                establish cause and effect.
+            </p>
+
+        </article>
+
+    </section>
+
+    <!-- WHAT-IF PREDICTOR -->
+
+    <section class="card" id="whatIf">
+        <h2>🔮 What-If Predictor</h2>
+        <p class="ml-description">
+            Move the sliders and the trained model classifies those
+            six inputs. Preset buttons fill in example values that the current model classifies as that weather.
+        </p>
+
+        <div class="actions">
+            <button class="action-btn" id="wiCurrent" type="button">📍 Use current weather</button>
+            <button class="action-btn" data-preset="sunny" type="button">☀ Sunny example</button>
+            <button class="action-btn" data-preset="rainy" type="button">🌧 Rainy example</button>
+            <button class="action-btn" data-preset="partly" type="button">🌤 Partly cloudy example</button>
+            <button class="action-btn" data-preset="cloudy" type="button">☁ Cloudy example</button>
+            <button class="action-btn" id="wiReset" type="button">↺ Reset</button>
+        </div>
+
+        <div class="whatif-grid">
+            <div class="whatif-inputs">
+                {% for f in features %}
+                <label class="wi-row">
+                    <span>{{ f.label }}</span>
+                    <input type="range" data-feature="{{ f.name }}"
+                           min="{{ f.min }}" max="{{ f.max }}"
+                           step="{{ f.step }}" value="{{ f.default }}"
+                           data-default="{{ f.default }}">
+                    <output>{{ f.default }}</output>
+                    <small>{{ f.unit }}</small>
+                </label>
+                {% endfor %}
+                <button class="primary" id="wiPredict" type="button">🔮 Predict</button>
+            </div>
+
+            <div class="whatif-result">
+                <div id="wiHeadline" class="wi-headline">Press Predict</div>
+                <div id="wiBars"></div>
+                <p id="wiError" class="wi-error" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREDICTION HISTORY -->
+
+    <section class="card" id="historyBox">
+        <h2>🕘 Prediction History</h2>
+        <p class="ml-description" id="historyNote">Loading...</p>
+        <div class="actions">
+            <button class="action-btn" id="histRefresh" type="button">↻ Reload</button>
+            <button class="action-btn" id="histCsv" type="button">⬇ Export CSV</button>
+            <button class="action-btn" id="histClear" type="button">🗑 Clear history</button>
+        </div>
+        <div class="table-scroll">
+            <table class="compare-table">
+                <thead>
+                    <tr><th>Time (PH)</th><th>City</th><th>ML</th><th>Score</th><th>Open-Meteo</th><th>Match</th></tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        ML output is a classification estimate,
+        not an official PAGASA warning.
+        Forecast cards are supplied by Open-Meteo,
+        not generated by the ML classifier.
+        Data source: Open-Meteo.
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='buttons.js') }}"></script>
+<script src="{{ url_for('static', filename='insights.js') }}"></script>
+
+</body>
+</html>
