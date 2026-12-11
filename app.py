@@ -624,42 +624,34 @@ def load_disk_cache(city):
 # SAVE WEATHER CACHE
 # ==========================================
 
+
 def save_disk_cache(city, entry):
-
     try:
-
         CACHE_DIR.mkdir(
             parents=True,
             exist_ok=True
         )
 
-        path = (
-            CACHE_DIR / f"{city}.json"
-        )
-
+        path = CACHE_DIR / f"{city}.json"
         temp = path.with_suffix(".tmp")
 
         temp.write_text(
-
             json.dumps(
                 entry,
                 ensure_ascii=False
             ),
-
             encoding="utf-8"
         )
 
         temp.replace(path)
 
-        print(
-            "Weather cache saved:",
-            city
-        )
+        print("Weather cache saved:", city)
 
-    except OSError:
-
-        app.logger.exception(
-            "Unable to save weather cache"
+    except OSError as exc:
+        app.logger.warning(
+            "Disk weather cache unavailable for %s; skipping: %s",
+            city,
+            exc
         )
 
 
