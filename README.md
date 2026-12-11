@@ -1,111 +1,68 @@
-# PH-Weather-ML
-### Philippine Weather Condition Classification and Future Forecasting Using Machine Learning
+# PH-Weather-ML-FINAL
 
-A machine learning-based weather monitoring and forecasting system designed to classify current weather conditions and generate future weather predictions for locations in the Philippines.
+Philippine weather monitoring and machine-learning-based weather classification and forecasting.
 
-## Project Overview
+## Local Setup
 
-PH-Weather-ML uses weather data and trained machine learning models to analyze weather conditions and produce forecasts. The system provides a web-based interface where users can access weather information and view predicted conditions.
+1. Install Python 3.12 or a compatible version.
+2. Create and activate a virtual environment.
+3. Install dependencies:
 
-## Features
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-- Current weather monitoring
-- Weather condition classification
-- Machine learning-based future weather forecasting
-- Multiple forecast horizons
-- Web-based user interface
-- Weather data integration using Open-Meteo
+4. Configure the required environment variables:
 
-## Technologies Used
+   - `APP_PASSWORD` — required login password.
+   - `APP_USERNAME` — login username (defaults to `student`).
+   - `FLASK_SECRET_KEY` — a long random secret used to sign login sessions.
+   - `DATABASE_URL` — optional for local development; set this to use PostgreSQL.
 
-- Python
-- Flask
-- Scikit-learn
-- HTML, CSS, and JavaScript
-- Open-Meteo Weather API
-- Machine Learning
+5. Run the application:
 
-## Machine Learning Models
+   ```bash
+   python app.py
+   ```
 
-The project includes trained machine learning models used for weather condition classification and future weather prediction.
+6. Open your browser at:
 
-## Project Structure
+   `http://127.0.0.1:5000`
 
-```text
-PH-Weather-ML/
-├── app.py
-├── common.py
-├── common_forecast.py
-├── forecast_features.py
-├── live_forecast.py
-├── requirements.txt
-├── models_forecast_optimized/
-├── models_improved/
-├── static/
-└── templates/
-```
+## Persistent Prediction History on Enzonic
 
-## Installation and Local Setup
+Enzonic Functions uses a read-only application filesystem. The application must not use its local SQLite file for production prediction history.
 
-1. Clone this repository:
+This version supports PostgreSQL through `DATABASE_URL`. A managed PostgreSQL service such as Neon can provide the database.
 
-```bash
-git clone YOUR_NEW_REPOSITORY_URL
-```
+### Configure Neon
 
-2. Open the project directory:
+1. Create a PostgreSQL project at https://neon.com/.
+2. Open the project's **Connect** dialog.
+3. Select the database and role.
+4. Copy the pooled connection string. It should start with `postgresql://` and include `sslmode=require`.
+5. In Enzonic, open your project and select **Environment**.
+6. Add these environment variables:
 
-```bash
-cd PH-Weather-ML-FINAL
-```
+   | Key | Value |
+   |---|---|
+   | `APP_USERNAME` | Your chosen login username |
+   | `APP_PASSWORD` | A strong, unique login password |
+   | `FLASK_SECRET_KEY` | A long random secret |
+   | `DATABASE_URL` | Your Neon PostgreSQL connection string |
 
-3. Create a virtual environment:
+7. Save the variables and trigger a new production deployment.
 
-```bash
-python -m venv venv
-```
+The app is intended to create its `history` table automatically when it connects. The history API endpoints are `/api/history` and `/api/history/clear`.
 
-4. Activate the environment on Windows:
+### Important Notes
 
-```bash
-venv\Scripts\activate
-```
+- Never commit passwords, `DATABASE_URL`, `.env` files, or private keys to GitHub.
+- Do not share database connection strings in screenshots or messages.
+- Neon Free has usage limits and scales its compute to zero when idle. It does not guarantee unlimited or uninterrupted service.
+- If `DATABASE_URL` is not set, local development falls back to SQLite in `data/history.db`. This fallback is not suitable for Enzonic's read-only Functions filesystem.
+- The weather cache remains best-effort local cache. Cache writes are skipped if the filesystem is read-only.
 
-5. Install dependencies:
+## Deployment
 
-```bash
-pip install -r requirements.txt
-```
-
-6. Configure any required environment variables.
-
-7. Run the application:
-
-```bash
-python app.py
-```
-
-8. Open your browser and visit:
-
-```text
-http://127.0.0.1:5000
-```
-
-## Weather Data Source
-
-Weather data is obtained through the Open-Meteo API.
-
-https://open-meteo.com/
-
-## Documentation
-
-Additional project documentation will be provided in the `docs/` directory.
-
-## Project Status
-
-This project is developed as an academic machine learning and web application project.
-
----
-
-**PH-Weather-ML**  
-Philippine Weather Condition Classification and Future Forecasting Using Machine Learning
+The repository is designed for a Flask deployment. Configure the hosting platform for the Flask application entry point `app:app` or its documented Flask Functions adapter, and set the required environment variables before starting production.

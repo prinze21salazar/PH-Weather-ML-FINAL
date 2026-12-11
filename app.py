@@ -1,4 +1,4 @@
-﻿import os
+import os
 import json
 import math
 import sqlite3
@@ -667,45 +667,75 @@ def save_disk_cache(city, entry):
 # PREDICTION HISTORY DATABASE
 # ==========================================
 
-HISTORY_DB = (
-    BASE_DIR
-    / "data"
-    / "history.db"
-)
+# Production: set DATABASE_URL to a managed PostgreSQL connection string
+# (for example, Neon). Local development: SQLite remains available.
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+USE_POSTGRES_HISTORY = bool(DATABASE_URL)
+
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://", "postgresql://", 1
+    )
 
 
 def _history_db():
+    """Open a history database connection and ensure its table exists."""
+    if USE_POSTGRES_HISTORY:
+        try:
+            import psycopg
+        except ImportError as exc:
+            raise RuntimeError(
+                "PostgreSQL support is missing. Install the psycopg[binary] package."
+            ) from exc
 
-    HISTORY_DB.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+        conn = psycopg.connect(
+            DATABASE_URL,
+            connect_timeout=10,
+            sslmode="require"
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS history (
+                id BIGSERIAL PRIMARY KEY,
+                ts TEXT NOT NULL,
+                city TEXT NOT NULL,
+                prediction TEXT,
+                confidence DOUBLE PRECISION,
+                api_condition TEXT,
+                matched INTEGER
+            )
+            """
+        )
+        conn.commit()
+        return conn
 
-    conn = sqlite3.connect(
-        str(HISTORY_DB),
-        timeout=15
-    )
-
+    # SQLite is intended for local development only. On Enzonic Functions,
+    # configure DATABASE_URL because the deployed application filesystem
+    # is read-only and function instances are not durable storage.
+    HISTORY_DB = BASE_DIR / "data" / "history.db"
+    HISTORY_DB.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(HISTORY_DB), timeout=15)
     conn.execute(
-
-        "CREATE TABLE IF NOT EXISTS history ("
-
-        "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-
-        "ts TEXT NOT NULL, "
-
-        "city TEXT NOT NULL, "
-
-        "prediction TEXT, "
-
-        "confidence REAL, "
-
-        "api_condition TEXT, "
-
-        "matched INTEGER)"
+        """
+        CREATE TABLE IF NOT EXISTS history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts TEXT NOT NULL,
+            city TEXT NOT NULL,
+            prediction TEXT,
+            confidence REAL,
+            api_condition TEXT,
+            matched INTEGER
+        )
+        """
     )
-
     return conn
+
+
+def _history_execute(conn, sql, params=()):
+    """Execute parameterized SQL on either SQLite or PostgreSQL."""
+    if USE_POSTGRES_HISTORY:
+        sql = sql.replace("?", "%s")
+    return conn.execute(sql, params)
 
 
 # ==========================================
@@ -718,69 +748,40 @@ def log_history(
     confidence,
     api_condition
 ):
-
     try:
-
         conn = _history_db()
-
         try:
-
             with conn:
-
-                conn.execute(
-
-                    "INSERT INTO history "
-
-                    "(ts, city, prediction, confidence, "
-
-                    "api_condition, matched) "
-
-                    "VALUES (?,?,?,?,?,?)",
-
+                _history_execute(
+                    conn,
+                    """
+                    INSERT INTO history
+                    (ts, city, prediction, confidence, api_condition, matched)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
                     (
-
-                        datetime.now(
-                            timezone.utc
-                        ).isoformat(
-                            timespec="seconds"
-                        ),
-
+                        datetime.now(timezone.utc).isoformat(timespec="seconds"),
                         city,
-
                         prediction,
-
                         confidence,
-
                         api_condition,
-
-                        int(
-                            prediction
-                            == api_condition
-                        )
+                        int(prediction == api_condition)
                     )
                 )
-
-                conn.execute(
-
-                    "DELETE FROM history "
-
-                    "WHERE id NOT IN "
-
-                    "(SELECT id FROM history "
-
-                    "ORDER BY id DESC LIMIT 500)"
+                _history_execute(
+                    conn,
+                    """
+                    DELETE FROM history
+                    WHERE id NOT IN (
+                        SELECT id FROM history
+                        ORDER BY id DESC LIMIT 500
+                    )
+                    """
                 )
-
         finally:
-
             conn.close()
-
     except Exception as exc:
-
-        print(
-            "History logging skipped:",
-            exc
-        )
+        app.logger.exception("History logging skipped: %s", exc)
 
 
 # ==========================================
@@ -1273,26 +1274,21 @@ def history():
 
         try:
 
-            rows = conn.execute(
-
-                "SELECT ts, city, prediction, "
-
-                "confidence, api_condition, matched "
-
-                "FROM history "
-
-                "ORDER BY id DESC LIMIT 20"
-
+            rows = _history_execute(
+                conn,
+                """
+                SELECT ts, city, prediction, confidence, api_condition, matched
+                FROM history
+                ORDER BY id DESC LIMIT 20
+                """
             ).fetchall()
 
-            total, matched = conn.execute(
-
-                "SELECT COUNT(*), "
-
-                "COALESCE(SUM(matched), 0) "
-
-                "FROM history"
-
+            total, matched = _history_execute(
+                conn,
+                """
+                SELECT COUNT(*), COALESCE(SUM(matched), 0)
+                FROM history
+                """
             ).fetchone()
 
         finally:
@@ -1372,7 +1368,8 @@ def history_clear():
 
             with conn:
 
-                conn.execute(
+                _history_execute(
+                    conn,
                     "DELETE FROM history"
                 )
 

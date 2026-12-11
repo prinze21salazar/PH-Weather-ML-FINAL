@@ -1,41 +1,9 @@
-# Virtual environments
-.venv/
 venv/
-env/
-
-# Python cache
+.venv/
 __pycache__/
-*.pyc
-*.pyo
-
-# Security credentials
+*.py[cod]
 .env
 .env.*
 !.env.example
-
-# Backup files
-backup*/
-*_backup.py
-
-# Training datasets
-data/
-
-# Local databases
-*.db
-*.sqlite
-*.sqlite3
-
-# Logs
-*.log
-
-# Development files
-.vscode/
-.idea/
-
-# Temporary files
-*.tmp
-*.bak
-
-# Windows files
-Thumbs.db
-Desktop.ini
+data/history.db
+data/weather_cache/
